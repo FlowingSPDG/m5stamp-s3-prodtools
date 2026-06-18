@@ -1,0 +1,55 @@
+[package]
+name = "prodtools-firmware"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "prodtools-firmware"
+path = "src/main.rs"
+
+[dependencies]
+board = { path = "../board" }
+prodtools-shell = { path = "../prodtools-shell" }
+prodtools-storage = { path = "../prodtools-storage", features = ["esp"] }
+edge_studiocoast_vmix = { path = "../../edge-studiocoast-vmix" }
+edge_bmd_atem = { path = "../../edge-bmd-atem" }
+
+embassy-executor = { version = "0.10", features = ["nightly"] }
+embassy-futures = "0.1"
+embassy-net = { version = "0.9", features = [
+    "dhcpv4",
+    "medium-ethernet",
+    "tcp",
+    "udp",
+    "dns",
+    "proto-ipv4",
+] }
+embassy-sync = "0.6"
+embassy-time = "0.5"
+
+cardputer-adv-keyboard = "0.2.6"
+embedded-graphics = "0.8"
+embedded-hal = "1.0"
+embedded-io = "0.7"
+embedded-io-async = "0.7"
+heapless = "0.8"
+static_cell = "2.1"
+
+esp-alloc = "0.10"
+esp-backtrace = { version = "0.19", features = ["esp32s3", "panic-handler", "println"] }
+esp-bootloader-esp-idf = { version = "0.5", features = ["esp32s3"] }
+esp-hal = { version = "1.1", features = ["esp32s3", "unstable", "log-04"] }
+esp-println = { version = "0.17", features = ["esp32s3", "log-04"] }
+esp-radio = { version = "0.18", features = ["esp32s3", "wifi", "unstable", "esp-alloc", "log-04"] }
+esp-rtos = { version = "0.3", features = ["esp32s3", "esp-radio", "embassy", "esp-alloc", "log-04"] }
+
+log = "0.4"
+sntpc = { version = "0.10", default-features = false }
+sntpc-net-embassy = "0.10"
+
+[features]
+default = []
+atem-stub = []
+
+[package.metadata.espflash]
+partition_table = "partitions.csv"
