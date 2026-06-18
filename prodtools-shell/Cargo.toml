@@ -1,0 +1,11 @@
+[package]
+name = "prodtools-shell"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+board = { path = "../board" }
+embedded-graphics = "0.8"
+embedded-text = "0.7"
+heapless = "0.8"
+profont = "0.7"
